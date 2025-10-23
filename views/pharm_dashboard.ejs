@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharma Dashboard</title>
+<style>
+:root{
+  --fern-900:#0B3D2E; --fern-700:#2F7A5F; --fern-400:#7FB287; --fern-200:#D9EAD3;
+  --off-white:#F6F7F2; --accent:#F2C94C; --card-shadow: rgba(11,61,46,0.12);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+body{margin:0;background:linear-gradient(180deg,var(--off-white),var(--fern-200));color:var(--fern-900);min-height:100vh}
+.container{max-width:1100px;margin:32px auto;padding:20px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:.75rem}
+.logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--fern-700),var(--fern-400));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:0 6px 14px rgba(47,122,95,0.15)}
+.h1{font-size:1.25rem}
+.layout{display:grid;grid-template-columns:320px 1fr;gap:18px}
+.card{background:#fff;border-radius:12px;box-shadow:0 10px 30px var(--card-shadow);padding:16px}
+.sidebar .stat{background:linear-gradient(90deg,var(--fern-200),#fff);padding:10px;border-radius:8px;margin-bottom:10px}
+.form-row{display:flex;gap:8px}
+label{display:block;font-size:.85rem;color:var(--fern-700);margin-bottom:6px}
+input,select,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid #e9efe8;background:transparent}
+button.btn{padding:8px 10px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+.btn.primary{background:linear-gradient(90deg,var(--fern-700),var(--fern-400));color:#fff}
+.btn.ghost{background:transparent;border:1px solid #e3e9e3;color:var(--fern-700)}
+.section-title{font-weight:700;color:var(--fern-700);margin-bottom:8px}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:10px;border-bottom:1px solid #f1f5f0;text-align:left}
+.order-actions{display:flex;gap:8px}
+.badge{display:inline-block;padding:6px 8px;border-radius:8px;background:var(--fern-200);color:var(--fern-700);font-weight:700}
+.empty{color:#6c7b6f}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+    <%
+ 
+  var data = typeof data !== 'undefined' ? data : {};
+  var stocks = typeof stocks !== 'undefined' ? stocks : [];
+  var pendingOrders = typeof pendingOrders !== 'undefined' ? pendingOrders : [];
+  var ownerName = typeof ownerName !== 'undefined' ? ownerName : 'Pharmacy Owner';
+%>
+      <% 
+    // defensive defaults to avoid ReferenceError when variables were not passed
+    var stocks = (typeof stocks !== 'undefined') ? stocks : [];
+    var pendingOrders = (typeof pendingOrders !== 'undefined') ? pendingOrders : [];
+    var ownerName = (typeof ownerName !== 'undefined') ? ownerName : 'Pharmacy Owner';
+    var location = (typeof location !== 'undefined') ? location : 'Not set';
+    var timings = (typeof timings !== 'undefined') ? timings : 'Not set';
+  %>
+
+  <!-- <div class="container"> -->
+    <!-- now it's safe to use stocks, pendingOrders, ownerName, location, timings -->
+   <!--  ...
+    <div class="stat"><strong><%= stocks.length %></strong> stock items</div>
+    <div class="stat"><strong><%= pendingOrders.length %></strong> pending orders</div>
+    ...
+  </div> -->
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="logo"><img src="ar.png"></div>
+        <div>
+          <div class="h1">Arrogym.AI Dashboard</div>
+          <div class="small muted">Owner: <strong> <%= data.fullname || '(empty)' %></strong></div>
+        </div>
+      </div>
+      <div>
+         <!-- Replace the existing logout form with this -->
+    <form method="post" action="/pharm/logout">
+    <button class="btn ghost" type="submit">Logout</button>
+    </form>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="sidebar">
+        <div class="card">
+          <div class="section-title">Quick stats</div>
+          <div class="stat"><strong><%= stocks ? stocks.length : 0 %></strong> stock items</div>
+          <div class="stat"><strong><%= pendingOrders ? pendingOrders.length : 0 %></strong> pending orders</div>
+          <div style="margin-top:10px;font-size:.9rem;color:#6c7b6f">Location: <strong><%= location || 'Not set' %></strong></div>
+          <div style="margin-top:8px;font-size:.9rem;color:#6c7b6f">Timings: <strong><%= timings || 'Not set' %></strong></div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="section-title">Add stock</div>
+          <form id="add-stock-form" method="post" action="/pharm/add-stock">
+            <label for="mtype">Medicine type</label>
+            <input id="mtype" name="type" required placeholder="e.g., Tablet / Syrup">
+
+            <label for="qty">Quantity</label>
+            <input id="qty" name="quantity" type="number" required min="1" placeholder="100">
+
+            <label for="company">Company</label>
+            <input id="company" name="company" placeholder="Company name">
+
+            <label for="expiry">Expiry (optional)</label>
+            <input id="expiry" name="expiry" type="text" placeholder="MM/YYYY">
+
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="btn primary" type="submit">Add stock</button>
+              <button class="btn ghost" type="reset">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <div class="section-title">Stock list</div>
+          <% if (stocks && stocks.length) { %>
+            <table class="table">
+              <thead><tr><th>Type</th><th>Qty</th><th>Company</th><th>Expiry</th></tr></thead>
+              <tbody>
+                <% stocks.forEach(function(s){ %>
+                  <tr>
+                    <td><%= s.type %></td>
+                    <td><%= s.quantity %></td>
+                    <td><%= s.company || '-' %></td>
+                    <td><%= s.expiry || '-' %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          <% } else { %>
+            <div class="empty">No stock items yet.</div>
+          <% } %>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Pending orders</div>
+          <% if (pendingOrders && pendingOrders.length) { %>
+            <table class="table">
+              <thead><tr><th>Order ID</th><th>Items</th><th>From</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <% pendingOrders.forEach(function(o){ %>
+                  <tr>
+                    <td><%= o.id %></td>
+                    <td><%= o.items %></td>
+                    <td><%= o.from %></td>
+                    <td><span class="badge"><%= o.status %></span></td>
+                    <td>
+                      <div class="order-actions">
+                         <form method="post" action="/pharm/order/decision" style="display:inline">
+                            <input type="hidden" name="id" value="<%= o.id %>">
+                             <input type="hidden" name="decision" value="accept">
+                            <button class="btn primary" type="submit">Accept</button>
+                        </form>
+                        <form method="post" action="/pharm/order/decision" style="display:inline">
+                          <input type="hidden" name="id" value="<%= o.id %>">
+                          <input type="hidden" name="decision" value="reject">
+                          <button class="btn ghost" type="submit">reject</button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          <% } else { %>
+            <div class="empty">No pending orders.</div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Pharmacy Dashboard (demo)</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; padding: 2rem; background: #f6f7f2; color: #0B3D2E; }
+    .card { background: #fff; padding: 1.5rem; border-radius: 10px; max-width: 720px; margin: 0 auto; box-shadow: 0 8px 24px rgba(11, 61, 46, 0.08); }
+    dt { font-weight: 700; color: #2F7A5F; }
+    dd { margin: 0 0 0.75rem 0; }
+    a.button { display: inline-block; margin-top: 1rem; padding: .5rem .75rem; background: #2F7A5F; color: #fff; border-radius: 8px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    

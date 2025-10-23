@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order Confirmation</title>
+<style>
+:root{
+  --fern-900:#0B3D2E; --fern-700:#2F7A5F; --fern-400:#7FB287; --fern-200:#D9EAD3;
+  --off-white:#F6F7F2; --accent:#F2C94C; --card-shadow: rgba(11,61,46,0.12);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+body{margin:0;background:linear-gradient(180deg,var(--off-white),var(--fern-200));color:var(--fern-900);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.container{width:100%;max-width:420px;background:#fff;border-radius:14px;box-shadow:0 12px 40px var(--card-shadow);overflow:hidden}
+.header{padding:18px 20px;border-bottom:1px solid #f1f5f0}
+.header h2{margin:0;color:var(--fern-700);font-size:1.1rem}
+.hero{padding:28px 20px;text-align:center}
+.hero .title{color:var(--fern-700);font-weight:700;font-size:1.2rem;margin-bottom:14px}
+.hero img{max-width:160px;margin-bottom:8px}
+.details{padding:12px 16px;border-top:1px solid #f1f5f0;border-bottom:1px solid #f1f5f0}
+.row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f6f7f2}
+.row:last-child{border-bottom:none}
+.row .left{display:flex;gap:12px;align-items:center}
+.icon-box{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--fern-200),#fff);display:flex;align-items:center;justify-content:center;color:var(--fern-700);font-weight:700}
+.label{color:#6c7b6f;font-size:.95rem}
+.value{font-weight:700;color:var(--fern-900)}
+.footer{padding:18px 20px;background:#fff;text-align:center}
+.btn{display:inline-block;padding:12px 18px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+.btn.primary{background:linear-gradient(90deg,var(--fern-700),var(--fern-400));color:#fff;width:100%}
+.back{display:block;margin-top:12px;text-decoration:none;color:var(--fern-700);font-weight:600;text-align:center}
+.small{font-size:.9rem;color:#8aa892}
+</style>
+</head>
+<body>
+  <% 
+    var c = (typeof confirmation !== 'undefined') ? confirmation : {};
+  %>
+  <div class="container" role="main" aria-label="Order confirmation">
+    <div class="header">
+      <h2>Order Confirmation</h2>
+    </div>
+
+    <div class="hero">
+      <div class="title">Order Accepted Successfully!</div>
+      <!-- simple inline SVG scooter illustration (placeholder) -->
+      <svg width="160" height="120" viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none" stroke="none">
+          <rect width="160" height="120" rx="12" fill="transparent"/>
+        </g>
+        <g transform="translate(10,10)">
+          <circle cx="20" cy="70" r="16" fill="#D9EAD3"/>
+          <circle cx="100" cy="70" r="16" fill="#D9EAD3"/>
+          <rect x="34" y="40" width="56" height="18" rx="6" fill="#7FB287"/>
+          <rect x="12" y="22" width="30" height="12" rx="6" fill="#2F7A5F"/>
+          <path d="M90 30 L120 24 L120 36 Z" fill="#2F7A5F"/>
+        </g>
+      </svg>
+
+      <div class="small">Estimate Delivery in <strong><%= c.deliveryInMinutes || 59 %> minutes</strong></div>
+      <div style="margin-top:8px;color:#6c7b6f;font-size:.95rem">We are searching in best outlets to satisfy all your needs in 1 go!</div>
+    </div>
+
+    <div class="details" aria-live="polite">
+      <div style="padding:8px 12px;border-radius:10px;background:#fff;border:1px solid #f1f5f0">
+        <div class="row">
+          <div class="left">
+            <div class="icon-box">🧾</div>
+            <div>
+              <div class="label">Order</div>
+              <div class="value"><%= c.items || '6 items' %> for <%= c.total || '219 EGP' %></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="left">
+            <div class="icon-box">📍</div>
+            <div>
+              <div class="label">Delivery to</div>
+              <div class="value"><%= c.deliveryTo || 'Home' %></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="left">
+            <div class="icon-box">⏰</div>
+            <div>
+              <div class="label">Will be delivered at</div>
+              <div class="value"><%= c.deliveryAt || '02:02 PM' %></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <form method="get" action="/pharm/dashboard">
+        <button type="submit" class="btn primary">Back To Home</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>  </h1>
+    <p id="result"></p>
+
+<script>
+    // 1. Get the full query string from the URL
+    const params = new URLSearchParams(window.location.search);
+    
+    // 2. Access the element's value using its 'name' attribute
+    const productID = params.get('fullname'); 
+    
+    // 3. Display the value
+    document.getElementById('result').textContent = 'The product ID is: ' + productID;
+</script>
+</body>
+
+</html>

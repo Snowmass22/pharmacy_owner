@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy — Login / Sign up</title>
+    <style>
+        :root{
+            --fern-900: #0B3D2E; /* deep fern */
+            --fern-700: #2F7A5F; /* rich green */
+            --fern-400: #7FB287; /* soft fern */
+            --fern-200: #D9EAD3; /* pale leaf */
+            --off-white: #F6F7F2; /* background */
+            --accent: #F2C94C; /* small accent for contrast */
+            --card-shadow: rgba(11,61,46,0.12);
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        html,body{
+            height:100%;
+            margin:0;
+           /*  background-image: linear-gradient(to right, #18a558 , #a3ebb1,#21b6a8); */
+           background: linear-gradient(90deg, var(--fern-700), var(--fern-400));
+            color: var(--fern-900);
+        }
+
+        .center {
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:2rem;
+        }
+
+        .card {
+            width:100%;
+            max-width:980px;
+            display:grid;
+            grid-template-columns: 1fr 420px;
+            gap:2rem;
+            background: white;
+            border-radius:14px;
+            box-shadow: 0 8px 30px var(--card-shadow);
+            overflow:hidden;
+        }
+
+        .left {
+            padding:3rem;
+            background: linear-gradient(135deg, rgba(47,122,95,0.08), rgba(127,178,135,0.03));
+            display:flex;
+            flex-direction:column;
+            gap:1.25rem;
+        }
+
+        .brand {
+            display:flex;
+            align-items:center;
+            gap:.75rem;
+        }
+
+        .logo {
+            width:56px;
+            height:56px;
+            border-radius:10px;
+            background-image:url("");
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color: white;
+            font-weight:700;
+            box-shadow: 0 6px 16px rgba(47,122,95,0.18);
+        }
+
+        h1 {
+            margin:0;
+            font-size:1.5rem;
+            color:var(--fern-900);
+        }
+
+        p.lead {
+            margin:0;
+            color:var(--fern-700);
+            opacity:.95;
+        }
+
+        .features {
+            margin-top: .5rem;
+            display:grid;
+            gap:.5rem;
+        }
+
+        .feature {
+            display:flex;
+            gap:.75rem;
+            align-items:flex-start;
+            color:var(--fern-900);
+        }
+
+        .feature .dot {
+            width:12px;
+            height:12px;
+            border-radius:50%;
+            background:var(--fern-700);
+            margin-top:.45rem;
+        }
+
+        .right {
+            padding:2.25rem;
+            background: linear-gradient(180deg, var(--off-white), #fff);
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+        }
+
+        .toggle {
+            display:flex;
+            gap:.5rem;
+            margin-bottom:1rem;
+            align-items:center;
+        }
+
+        .toggle button {
+            flex:1;
+            padding:.6rem .9rem;
+            border-radius:8px;
+            border:1px solid transparent;
+            background: transparent;
+            cursor:pointer;
+            font-weight:600;
+            color:var(--fern-700);
+        }
+
+        .toggle button.active {
+            background: linear-gradient(90deg, var(--fern-700), var(--fern-400));
+            color:white;
+            box-shadow: 0 6px 14px rgba(47,122,95,0.14);
+        }
+
+        form {
+            display:flex;
+            flex-direction:column;
+            gap:.75rem;
+        }
+
+        label{
+            font-size:.85rem;
+            color:var(--fern-900);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"]{
+            width:100%;
+            padding:.7rem;
+            border-radius:8px;
+            border:1px solid #e9efe8;
+            background:transparent;
+            outline:none;
+            box-shadow:none;
+            font-size:1rem;
+            transition:box-shadow .15s, border-color .15s;
+        }
+
+        input:focus{
+            border-color:var(--fern-700);
+            box-shadow: 0 6px 14px rgba(47,122,95,0.08);
+        }
+
+        .row {
+            display:grid;
+            grid-template-columns: 1fr 1fr;
+            gap:.75rem;
+        }
+
+        .actions {
+            margin-top:.5rem;
+            display:flex;
+            gap:.5rem;
+            align-items:center;
+        }
+
+        .btn {
+            padding:.7rem .9rem;
+            border-radius:8px;
+            border:none;
+            cursor:pointer;
+            font-weight:700;
+        }
+
+        .btn.primary {
+            background: linear-gradient(90deg, var(--fern-700), var(--fern-400));
+            color:white;
+            box-shadow: 0 8px 20px rgba(47,122,95,0.12);
+            flex:1;
+        }
+
+        .btn.ghost {
+            background:transparent;
+            border:1px solid #e3e9e3;
+            color:var(--fern-700);
+        }
+
+        .small {
+            font-size:.85rem;
+            color:var(--fern-700);
+            opacity:.95;
+        }
+
+        .muted {
+            color:#6c7b6f;
+            font-size:.85rem;
+        }
+
+        .hint {
+            font-size:.85rem;
+            color:#a2bba7;
+        }
+
+        .msg {
+            margin-top:.5rem;
+            font-size:.9rem;
+            color:var(--fern-700);
+        }
+
+        .success {
+            color: #2c7a3e;
+            background: rgba(46,122,71,0.06);
+            padding:.45rem .6rem;
+            border-radius:8px;
+            border:1px solid rgba(46,122,71,0.08);
+        }
+
+        @media (max-width:900px){
+            .card{
+                grid-template-columns: 1fr;
+            }
+            .row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="center">
+        <div class="card" role="region" aria-label="Login and Sign up">
+            <div class="left">
+                <div class="brand">
+                    <div class="logo" aria-hidden="true"><img src="ar.png"></div>
+                    <div>
+                        <h1>aarogyam.AI</h1>
+                        <p class="lead">Secure pharmacy access — manage inventory, prescriptions and patients.</p>
+                    </div>
+                </div>
+
+                <div class="features" aria-hidden="false">
+                    <div class="feature"><div class="dot"></div><div>HIPAA-aware workflows</div></div>
+                    <div class="feature"><div class="dot"></div><div>Quick prescription processing</div></div>
+                    <div class="feature"><div class="dot"></div><div>Inventory alerts and reports</div></div>
+                </div>
+
+                <div class="hint" style="margin-top:auto;"><!-- Under the Ferns palette for a calm, trustworthy interface. --></div>
+            </div>
+
+            <div class="right">
+                <div class="toggle" role="tablist" aria-label="Form switch">
+                    <button id="btn-login" class="active" aria-selected="true">Login</button>
+                    <button id="btn-signup" aria-selected="false">Sign up</button>
+                </div>
+
+                <div id="forms">
+
+                    <form id="form-login" aria-hidden="false" method="post" action="/pharm/login">
+                        <label for="login-email">Email</label>
+                        <input id="login-email" type="email" name="email" required placeholder="you@pharmacy.com">
+
+                        <label for="login-password">Password</label>
+                        <input id="login-password" name="password" type="password" required placeholder="••••••••">
+
+                        <div class="actions">
+                            <button type="submit" class="btn primary"><!-- <a href="pharm_dashboard.ejs" style="text-decoration: none; color: white;">login</a> -->login</button>
+                            <button type="button" class="btn ghost" id="forgot">Forgot?</button>
+                        </div>
+
+                        <div class="msg muted" id="login-msg" role="status" aria-live="polite"></div>
+                    </form>
+
+                    <form id="form-signup" style="display:none;" aria-hidden="true" method="post" action="/pharm/signup">
+                        <label for="signup-name">Full name</label>
+                        <input id="signup-name" name="fullname" type="text" required placeholder="Jane Doe">
+
+                        <label for="signup-pharmacy">Pharmacy name</label>
+                        <input id="signup-pharmacy" name="pharmacyname" type="text" required placeholder="Greenway Pharmacy">
+
+                        <div class="row">
+                            <div>
+                                <label for="signup-license">License No.</label>
+                                <input id="signup-license"  name="Licensenno" type="text" required placeholder="RX-123456">
+                            </div>
+                            <div>
+                                <label for="signup-phone">Phone</label>
+                                <input id="signup-phone" type="text" placeholder="+91 ***********">
+                            </div>
+                            
+                        </div>
+                
+                                <label for="signup-pincode">Pincode</label>
+                                <input id="signup-pincode" type="number" placeholder="pincode">
+                            
+                        <label for="signup-email">Email</label>
+                        <input id="signup-email" name="email" type="email" required placeholder="you@pharmacy.com">
+
+                        <label for="signup-password">Password</label>
+                        <input id="signup-password" name="password" type="password" required placeholder="Create a strong password">
+
+                        <label for="signup-confirm">Confirm password</label>
+                        <input id="signup-confirm" type="password" required placeholder="Repeat password">
+
+                        <div class="actions">
+                            <button type="submit" class="btn primary"><!-- <a href="pharm_dashboard.ejs" style="text-decoration: none; color: white;" >Create account</a> -->Create account</button>
+                            <button type="button" class="btn ghost" id="cancel-signup">Cancel</button>
+                        </div>
+
+                        <div class="msg muted" id="signup-msg" role="status" aria-live="polite"></div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle forms
+        const btnLogin = document.getElementById('btn-login');
+        const btnSignup = document.getElementById('btn-signup');
+        const formLogin = document.getElementById('form-login');
+        const formSignup = document.getElementById('form-signup');
+        const loginMsg = document.getElementById('login-msg');
+        const signupMsg = document.getElementById('signup-msg');
+
+        function showLogin(){
+            btnLogin.classList.add('active'); btnLogin.setAttribute('aria-selected','true');
+            btnSignup.classList.remove('active'); btnSignup.setAttribute('aria-selected','false');
+            formLogin.style.display='block'; formLogin.setAttribute('aria-hidden','false');
+            formSignup.style.display='none'; formSignup.setAttribute('aria-hidden','true');
+            loginMsg.textContent = '';
+            signupMsg.textContent = '';
+        }
+        function showSignup(){
+            btnSignup.classList.add('active'); btnSignup.setAttribute('aria-selected','true');
+            btnLogin.classList.remove('active'); btnLogin.setAttribute('aria-selected','false');
+            formSignup.style.display='block'; formSignup.setAttribute('aria-hidden','false');
+            formLogin.style.display='none'; formLogin.setAttribute('aria-hidden','true');
+            loginMsg.textContent = '';
+            signupMsg.textContent = '';
+        }
+
+        btnLogin.addEventListener('click', showLogin);
+        btnSignup.addEventListener('click', showSignup);
+        document.getElementById('cancel-signup').addEventListener('click', showLogin);
+
+        // Simple client-side handlers
+        formLogin.addEventListener('submit', (e)=>{
+            e.preventDefault();
+            loginMsg.textContent = '';
+            const email = document.getElementById('login-email').value.trim();
+            const pass = document.getElementById('login-password').value;
+            if(!email || !pass){
+                loginMsg.textContent = 'Please enter both email and password.';
+                return;
+            }
+            // placeholder: implement real auth call
+            loginMsg.textContent = 'Logging in…';
+            setTimeout(()=> {
+                loginMsg.className = 'msg success';
+                loginMsg.textContent = 'Login successful (demo). Redirecting…';
+            }, 700);
+        });
+
+        /* formSignup.addEventListener('submit', (e)=>{
+            e.preventDefault();
+            signupMsg.textContent = '';
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const pass = document.getElementById('signup-password').value;
+            const conf = document.getElementById('signup-confirm').value;
+            if(!name || !email || !pass || !conf){
+                signupMsg.textContent = 'Fill all required fields.';
+                return;
+            }
+            if(pass !== conf){
+                signupMsg.textContent = 'Passwords do not match.';
+                return;
+            }
+            if(pass.length < 8){
+                signupMsg.textContent = 'Password must be at least 8 characters.';
+                return;
+            }
+            signupMsg.textContent = 'Creating account…';
+            setTimeout(()=>{
+                signupMsg.className = 'msg success';
+                signupMsg.textContent = 'Account created (demo). You can now log in.';
+                showLogin();
+            }, 900);
+        });
+
+        document.getElementById('forgot').addEventListener('click', ()=>{
+            alert('Password recovery flow would open here (demo).');
+        }); */
+    </script>
+</body>
+</html>
+ 
